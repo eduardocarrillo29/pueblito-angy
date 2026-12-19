@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El pueblito de los 14 regalos — 14 días, un regalo llamado tú</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy-dark: #160509;
+      --burgundy-mid: #340c16;
+      --burgundy-card: #4a1220;
+      --panel: rgba(24, 9, 16, 0.92);
+      --gold: #f5c96b;
+      --gold-soft: rgba(245, 201, 107, 0.25);
+      --ivory: #fbf4e4;
+      --parchment: #f7eedb;
+      --ink: #241d18;
+      --red-button: #d92b2b;
+      --red-button-dark: #9e1717;
+      --border: rgba(245, 201, 107, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 10%, #2c0d17 0%, var(--burgundy-mid) 45%, var(--burgundy-dark) 100%);
+      color: var(--ivory);
+      overflow-x: hidden;
+    }
+
+    /* Ambient floating snow/stars layer */
+    .decor-layer, .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .decor-layer { z-index: 0; }
+    .fx-layer { z-index: 60; }
+
+    .ambient-flake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(255, 245, 214, 0.65);
+      box-shadow: 0 0 8px rgba(245, 201, 107, 0.5);
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) translateX(22px); opacity: 0.15; }
+    }
+
+    @keyframes softShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-5px, 3px); }
+      40% { transform: translate(5px, -3px); }
+      60% { transform: translate(-4px, -2px); }
+      80% { transform: translate(4px, 2px); }
+    }
+    .shake-universe { animation: softShake 0.55s ease-in-out 3; }
+
+    .screen { position: relative; z-index: 2; min-height: 100vh; }
+
+    /* COVER SCREEN */
+    .cover-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(245, 201, 107, 0.18), transparent 48%),
+        linear-gradient(180deg, #2b0b13 0%, #17050a 62%, #0c0205 100%);
+    }
+
+    .cover-card {
+      max-width: 520px;
+      width: 100%;
+      background: linear-gradient(180deg, var(--burgundy-card) 0%, #2a0a12 100%);
+      border: 1.5px solid rgba(245, 201, 107, 0.58);
+      border-radius: 30px;
+      padding: 36px 26px;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.78), inset 0 0 0 1px rgba(255, 234, 184, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-pill {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 201, 107, 0.45);
+      background: rgba(18, 4, 8, 0.45);
+      color: #f3d28b;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .cover-house-icon {
+      width: 86px;
+      height: 62px;
+      margin: 0 auto 14px;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(245, 201, 107, 0.35));
+    }
+
+    .cover-card h1 {
+      margin: 0 0 12px;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      font-size: clamp(2.35rem, 6.2vw, 3.15rem);
+      line-height: 1.04;
+      color: #fff7e8;
+    }
+
+    .cover-subtitle {
+      margin: 0 0 16px;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #e4be70;
+    }
+
+    .cover-card p {
+      margin: 0 auto 20px;
+      max-width: 400px;
+      line-height: 1.65;
+      color: #f2e2cf;
+      font-size: 0.94rem;
+    }
+
+    .cover-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .cover-badge {
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 201, 107, 0.34);
+      background: rgba(18, 4, 8, 0.48);
+      color: #f2d79c;
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #ffe7a8 0%, #e7bd63 55%, #c8973a 100%);
+      color: #241208;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 22px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-primary:active { transform: translateY(1px); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-ghost:hover { background: rgba(245, 201, 107, 0.16); border-color: var(--gold); }
+
+    .btn-red-prank {
+      background: radial-gradient(circle at 35% 30%, #ff5252, var(--red-button) 60%, var(--red-button-dark));
+      color: #ffffff;
+      border: 4px solid #ffd6d6;
+      border-radius: 999px;
+      padding: 20px 38px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(217, 43, 43, 0.65), 0 0 0 0 rgba(217, 43, 43, 0.55);
+      animation: pulseRed 1.8s infinite;
+    }
+    @keyframes pulseRed {
+      0% { box-shadow: 0 14px 36px rgba(217, 43, 43, 0.65), 0 0 0 0 rgba(217, 43, 43, 0.55); }
+      70% { box-shadow: 0 14px 36px rgba(217, 43, 43, 0.65), 0 0 0 16px rgba(217, 43, 43, 0); }
+      100% { box-shadow: 0 14px 36px rgba(217, 43, 43, 0.65), 0 0 0 0 rgba(217, 43, 43, 0); }
+    }
+
+    /* VILLAGE SCREEN */
+    .village-screen { display: none; padding: 18px 18px 64px; max-width: 1220px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+    }
+
+    .topbar-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff6e6;
+      line-height: 1.1;
+    }
+
+    .village-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 16px;
+    }
+
+    .house-card {
+      background: linear-gradient(180deg, rgba(44, 14, 24, 0.92), rgba(22, 7, 13, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ivory);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .house-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(245, 201, 107, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .house-card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 16px 32px rgba(0,0,0,0.45); }
+    .house-card:hover::after { opacity: 1; }
+    .house-card.is-locked { opacity: 0.62; }
+    .house-card.is-lit {
+      border-color: #fde047;
+      box-shadow: 0 0 26px rgba(253, 224, 71, 0.28), inset 0 0 18px rgba(253, 224, 71, 0.08);
+    }
+
+    .house-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 8px;
+    }
+    .house-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: #fff8eb;
+    }
+    .house-sub {
+      font-size: 0.82rem;
+      color: #e8d5c2;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 2, 5, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 800px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--ivory);
+      color: var(--ink);
+      border-radius: 26px;
+      padding: 28px;
+      border: 1.5px solid rgba(215, 178, 96, 0.55);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+      animation: modalIn 0.22s ease-out;
+    }
+    .modal-panel.sub-modal {
+      max-width: 560px;
+      z-index: 50;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-panel h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2rem;
+      margin: 0 0 8px;
+      color: #4a1220;
+    }
+    .modal-panel h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.38rem;
+      margin: 18px 0 8px;
+      color: #5c192a;
+    }
+
+    .parchment-letter {
+      background: linear-gradient(180deg, #faf2e1 0%, var(--parchment) 100%);
+      border: 1px solid #d7be8d;
+      border-radius: 16px;
+      padding: 22px;
+      line-height: 1.75;
+      white-space: pre-line;
+      font-size: 0.96rem;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 6px 18px rgba(74, 18, 32, 0.06);
+    }
+
+    .interactive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .tile-btn {
+      background: #fff;
+      border: 1.5px solid #d6c39c;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: inherit;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .tile-btn:hover { transform: translateY(-2px); border-color: #9e1717; }
+    .tile-btn.is-open { border-color: #9e1717; background: #fff9ec; }
+    .tile-btn.is-locked-room { opacity: 0.55; cursor: not-allowed; background: #f2ede4; }
+
+    .audio-fallback { display: inline-block; margin-top: 10px; color: #7c3f00; font-weight: 600; font-size: 0.88rem; }
+
+    /* DAY 18: Equalizer & Pre-selector */
+    .radio-card {
+      background: linear-gradient(145deg, #250811, #3f101d);
+      color: var(--ivory);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+    .radio-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(245, 201, 107, 0.35);
+      color: var(--ivory);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .preset-btn.is-active {
+      background: var(--gold);
+      color: #241208;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      height: 56px;
+      margin: 14px 0;
+      padding: 8px;
+      background: rgba(0,0,0,0.28);
+      border-radius: 12px;
+    }
+    .eq-bar {
+      width: 10px;
+      height: 12px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #ffe7a8, #d98a2b);
+      transition: height 0.15s ease;
+    }
+    .eq-bars.is-playing .eq-bar { animation: eqBounce 0.9s ease-in-out infinite alternate; }
+    .eq-bars.is-playing .eq-bar:nth-child(2n) { animation-duration: 0.68s; animation-delay: 0.12s; }
+    .eq-bars.is-playing .eq-bar:nth-child(3n) { animation-duration: 1.05s; animation-delay: 0.25s; }
+    .eq-bars.is-playing .eq-bar:nth-child(4n) { animation-duration: 0.58s; animation-delay: 0.08s; }
+    @keyframes eqBounce {
+      0% { height: 10px; opacity: 0.65; }
+      100% { height: 42px; opacity: 1; }
+    }
+
+    /* DAY 20: Animated Envelope */
+    .envelope-wrap {
+      perspective: 900px;
+      max-width: 420px;
+      margin: 24px auto;
+      cursor: pointer;
+    }
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #e8d3ad;
+      border-radius: 10px;
+      box-shadow: 0 18px 36px rgba(42, 10, 18, 0.22);
+      border: 1px solid #cfa96e;
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 120px;
+      background: #f2e1bf;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      border-bottom: 1px solid #cfa96e;
+    }
+    .envelope-seal {
+      position: absolute;
+      top: 94px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #b82538, #700f1b);
+      color: #fde8b2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      z-index: 5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 49.5%, rgba(207,169,110,0.45) 50%, #e5cda1 50.5%),
+                  linear-gradient(225deg, transparent 49.5%, rgba(207,169,110,0.45) 50%, #e5cda1 50.5%);
+      border-radius: 10px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .envelope-label {
+      position: absolute;
+      bottom: 22px;
+      left: 0; right: 0;
+      text-align: center;
+      z-index: 4;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #5c192a;
+    }
+    .envelope-wrap.is-opening .envelope-flap { transform: rotateX(175deg); z-index: 1; }
+    .envelope-wrap.is-opening .envelope-seal { opacity: 0; transform: translateX(-50%) scale(0.6); }
+
+    /* DAY 23: Star Map */
+    .constellation-box {
+      background: radial-gradient(circle at 50% 25%, #1e2a5a 0%, #0d1229 65%, #070915 100%);
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid rgba(245, 201, 107, 0.35);
+      margin-bottom: 14px;
+    }
+
+    /* DAY 29: Canvas */
+    #angyConstellationCanvas {
+      width: 100%;
+      max-width: 680px;
+      height: 220px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 35%, #1c1030 0%, #0c0517 70%, #05020a 100%);
+      border: 1px solid rgba(245, 201, 107, 0.45);
+      display: block;
+      margin: 14px auto;
+    }
+
+    /* DAY 30: Diploma */
+    .diploma-box {
+      background: linear-gradient(180deg, #fffdf7, #f5e8c8);
+      border: 6px double #b0832b;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      margin-top: 14px;
+      color: #2b1d12;
+    }
+    .diploma-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #5c192a;
+      margin: 4px 0;
+    }
+
+    /* DAY 31: Mini village light-up bar */
+    .finale-lights {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .finale-dot {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      background: #2c1c22;
+      color: #a8999e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid rgba(245, 201, 107, 0.25);
+      transition: all 0.35s ease;
+    }
+    .finale-dot.is-on {
+      background: radial-gradient(circle, #fff3b0 0%, #f5c96b 65%, #c8973a 100%);
+      color: #241208;
+      box-shadow: 0 0 18px rgba(245, 201, 107, 0.7);
+      transform: scale(1.06);
+      border-color: #fff;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printableDiploma, #printableDiploma * { visibility: visible; }
+      #printableDiploma {
+        position: fixed;
+        inset: 24px;
+        border: 8px double #b0832b !important;
+        background: #fffdf7 !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="decorLayer" class="decor-layer" aria-hidden="true"></div>
+  <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+
+  <section id="coverScreen" class="screen cover-screen">
+    <div class="cover-card">
+      <div class="cover-pill">El pueblito de los 14 regalos</div>
+      <svg class="cover-house-icon" viewBox="0 0 100 72" fill="none" stroke="#f2cb74" stroke-width="4.5" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="10,36 50,8 90,36" />
+        <rect x="22" y="36" width="56" height="30" rx="3" />
+        <rect x="33" y="45" width="11" height="11" fill="#f2cb74" stroke="none" />
+        <rect x="56" y="45" width="11" height="11" fill="#f2cb74" stroke="none" />
+      </svg>
+      <h1>14 días, un regalo llamado tú</h1>
+      <div class="cover-subtitle">18 al 31 de diciembre · Tu Ángel</div>
+      <p>Un pueblito navideño preparado con cariño para abrir una casita cada día. — Firmado por <strong>Tu Ángel</strong>.</p>
+      <div class="cover-badges">
+        <span class="cover-badge">14 casitas ilustradas</span>
+        <span class="cover-badge">Celesta navideña</span>
+      </div>
+      <button id="enterVillageBtn" class="btn-primary" style="width:100%;max-width:380px;" type="button" onclick="enterVillage()">Entrar al pueblito</button>
+    </div>
+  </section>
+
+  <section id="villageScreen" class="screen village-screen">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">El pueblito de los 14 regalos</div>
+        <div id="progressSummary" style="font-size:0.82rem;color:var(--gold);margin-top:2px;">18 al 31 de diciembre · Para Angy</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button id="musicToggleBtn" class="btn-ghost" type="button" onclick="toggleMusic()">♪ Música: OFF</button>
+        <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.25" onchange="setMusicVolume(this.value)" aria-label="Volumen de música" />
+      </div>
+    </header>
+    <main id="villageGrid" class="village-grid"></main>
+  </section>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modalPanel" class="modal-panel"></div>
+  </div>
+
+  <div id="subModalBackdrop" class="modal-backdrop" style="z-index:55;" role="dialog" aria-modal="true">
+    <div id="subModalPanel" class="modal-panel sub-modal"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "pueblito_14_regalos_angy_final_v1";
+    const MEDIA_CONFIG = {
+      day18AudioUrl: "https://www.image2url.com/r2/default/audio/1797651816973-166581db-7177-440a-89cc-b87582159085.m4a",
+      day22VideoId: "gGIJOMM2vV0",
+      day22WatchUrl: "https://youtu.be/gGIJOMM2vV0?si=H4J9kwtJMWZA2AeO"
+    };
+
+    const celestaEngine = (() => {
+      let ctx = null, master = null, timer = null, playing = false, step = 0;
+      const notes = [523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 587.33];
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          ctx = new AC();
+          master = ctx.createGain();
+          master.gain.value = 0.25;
+          master.connect(ctx.destination);
+        }
+        if (ctx.state === "suspended") ctx.resume();
+        return ctx;
+      }
+      function playBell(freq) {
+        const c = ensureCtx();
+        if (!c || !master) return;
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.35);
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(now);
+        osc.stop(now + 1.4);
+      }
+      return {
+        toggle() {
+          playing = !playing;
+          if (playing) {
+            ensureCtx();
+            playBell(notes[0]);
+            timer = setInterval(() => { step = (step + 1) % notes.length; playBell(notes[step]); }, 680);
+          } else { clearInterval(timer); timer = null; }
+          return playing;
+        },
+        setVolume(val) { if (master) master.gain.value = Number(val); }
+      };
+    })();
+
+    const DEFAULT_DAYS = [
+      { day: 18, name: "Cabina de Radio del Pueblo", subtitle: "Audio: El comienzo de algo bonito", roof: "#7c2d12", wall: "#fde68a" },
+      { day: 19, name: "Galería del Pueblo", subtitle: "Cinco cosas que admiro de ti", roof: "#1e3a8a", wall: "#dbeafe" },
+      { day: 20, name: "Oficina Postal del Pueblo", subtitle: "Carta íntima: Mi florecita de almendro", roof: "#991b1b", wall: "#fef3c7" },
+      { day: 21, name: "La Iglesia del Pueblo", subtitle: "Una oración que nace de mi corazón", roof: "#312e81", wall: "#e0e7ff" },
+      { day: 22, name: "Quiosco Musical del Pueblo", subtitle: "Hay momentos que también se escuchan", roof: "#065f46", wall: "#d1fae5" },
+      { day: 23, name: "Observatorio del Pueblo", subtitle: "Cinco deseos bajo las estrellas", roof: "#1d4ed8", wall: "#e0f2fe" },
+      { day: 24, name: "Pesebre del Pueblo", subtitle: "El regalo que cambió la historia", roof: "#92400e", wall: "#fef9c3" },
+      { day: 25, name: "Invernadero de las Luces", subtitle: "Un pequeño rincón de gratitud", roof: "#b45309", wall: "#ffedd5" },
+      { day: 26, name: "Museo del Pueblo", subtitle: "Un museo de pequeños momentos", roof: "#5b21b6", wall: "#ede9fe" },
+      { day: 27, name: "Botica del Pueblo", subtitle: "Si algún día olvidas… vuelve a leer esto", roof: "#0f766e", wall: "#ccfbf1" },
+      { day: 28, name: "Muelle del Pueblo", subtitle: "Cinco destinos, cinco tesoros", roof: "#0369a1", wall: "#e0f2fe" },
+      { day: 29, name: "Taller de Travesuras", subtitle: "¡NO TOCAR! y constelación A N G Y", roof: "#991b1b", wall: "#fee2e2" },
+      { day: 30, name: "Escuelita del Pueblo", subtitle: "La escuela de los pequeños gigantes", roof: "#3730a3", wall: "#e0e7ff" },
+      { day: 31, name: "Plaza Mayor y Campanario", subtitle: "La última casita no es el final", roof: "#78350f", wall: "#fef3c7" }
+    ];
+
+    function buildHouseSvg(item, unlocked) {
+      const glow = unlocked ? "#fde047" : "#64748b";
+      return `
+        <svg viewBox="0 0 180 110" width="100%" height="96" aria-hidden="true">
+          <polygon points="15,56 90,12 165,56" fill="${item.roof}" />
+          <polygon points="12,56 90,10 168,56" fill="none" stroke="#fffbeb" stroke-width="4" stroke-linejoin="round" />
+          <rect x="34" y="56" width="112" height="44" rx="6" fill="${item.wall}" />
+          <rect x="52" y="68" width="20" height="20" rx="3" fill="${glow}" />
+          <rect x="108" y="68" width="20" height="20" rx="3" fill="${glow}" />
+          <rect x="81" y="70" width="18" height="30" rx="3" fill="#7c2d12" />
+        </svg>`;
+    }
+
+    const DAY19_ITEMS = [
+      { id: "01", icon: "❤️", title: "Tu corazón", text: "Admiro esa manera tan tuya de transmitir cariño y hacer sentir especiales a quienes te rodean." },
+      { id: "02", icon: "✨", title: "Tu sonrisa", text: "Hay sonrisas que alegran un momento, y la tuya tiene esa capacidad de hacer más bonito un día." },
+      { id: "03", icon: "🕊️", title: "Tu amor por Dios", text: "Me gusta ver cómo buscas a Papá y cómo deseas servirle. Es bonito compartir contigo esa parte tan importante de la vida." },
+      { id: "04", icon: "🌼", title: "Tu manera de ser", text: "Admiro esos pequeños detalles de tu personalidad que te hacen ser tú, y que no cambiaría por los de nadie más." },
+      { id: "05", icon: "☕", title: "Tu compañía", text: "Agradezco los momentos que hemos compartido y la oportunidad de seguir conociéndote poquito a poquito." }
+    ];
+
+    const DAY20_LETTER = `Mi florecita de almendro:
+
+A veces pienso que hay personas que llegan a nuestra vida de una manera tan especial que, sin darse cuenta, comienzan a formar parte de nuestros pensamientos y de nuestras sonrisas.
+
+Y tú eres una de esas personas.
+
+No quiero describirte con palabras demasiado grandes ni prometerte cosas que todavía están en las manos de Dios. Prefiero hablarte desde lo que hoy siento: me gusta conocerte, compartir momentos contigo, escucharte, descubrir esos pequeños detalles que te hacen ser tú y agradecerle a Papá por permitirnos coincidir.
+
+¿Sabes por qué me gusta llamarte florecita de almendro? Porque me recuerda que incluso después de temporadas difíciles puede llegar la floración. Que hay belleza en los procesos, que no todo tiene que suceder deprisa y que las cosas más bonitas también necesitan su tiempo.
+
+Así quiero que sea todo lo que estamos construyendo: sin apresurarnos, sin dejar de poner a Dios en primer lugar y disfrutando cada pequeño paso.
+
+Nunca olvides que eres una persona valiosa, que mereces cariño sincero y que hay muchas cosas bonitas en ti que quizá todavía no alcanzas a ver.
+
+Con mucho cariño,
+
+Tu Ángel. ❤️`;
+
+    const DAY21_PRAYER = `Papá:
+
+Hoy quiero tomarme un momento para poner delante de Ti la vida de Angy.
+
+Gracias por ella, por su existencia, por su familia, por su corazón y por cada detalle que la hace única. Gracias porque, aun sin conocer todos tus planes, puedo reconocer que cada persona tiene un propósito en tus manos.
+
+Te pido que la cuides dondequiera que esté. Abrázala en los días difíciles, dale fuerzas cuando se sienta cansada, llena su corazón de paz cuando tenga preocupaciones y recuérdale cuánto la amas.
+
+Bendice a su familia, guarda sus hogares, acompáñalos en sus proyectos y permite que nunca les falte tu presencia.
+
+También pongo delante de Ti sus sueños, sus anhelos, sus decisiones y todo aquello que guarda en su corazón. Abre las puertas que vengan de Ti y dale sabiduría para reconocer tu voluntad.
+
+Y Papá, también quiero poner en tus manos lo que estamos construyendo. Enséñanos a conocernos con paciencia, a tratarnos con respeto, a cuidarnos con sinceridad y a no adelantarnos a tus tiempos.
+
+Si está en tus planes que nuestros caminos continúen juntos, permite que sea bajo tu dirección, con Cristo como fundamento y con un amor que nos acerque más a Ti.
+
+No quiero que mis deseos estén por encima de tu voluntad. Quiero aprender a confiar en tus tiempos y agradecerte por cada etapa.
+
+Cuídala mucho, Papá. Que nunca olvide que antes de ser alguien especial para mí, es profundamente amada por Ti.
+
+En el nombre de Jesús.
+
+Amén.`;
+
+    const DAY22_LETTER = `Florecita. ❤️
+
+Hoy quiero regalarte algo diferente: un pequeño momento para detenerte, respirar y simplemente escuchar.
+
+A veces no hacen falta demasiadas palabras para expresar algo bonito. Hay sentimientos que se transmiten mejor con una melodía y momentos que merecen disfrutarse sin prisa.
+
+Así que ponte cómoda, deja por un ratito las preocupaciones a un lado y disfruta esta pequeña melodía que preparé para ti.
+
+Ojalá te recuerde que también hay belleza en los momentos sencillos.
+
+Con amor,
+Tu Ángel. ❤️`;
+
+    const DAY23_WISHES = [
+      { icon: "🌷", title: "1. Para ti, florecita.", text: "Que nunca te falten motivos para sonreír, oportunidades para descubrir cosas nuevas, momentos para consentirte y experiencias que te hagan sentir orgullosa de la persona en la que te estás convirtiendo. Este deseo es solamente para ti." },
+      { icon: "🏡", title: "2. Para tu familia.", text: "Que puedan conocer lugares diferentes, disfrutar paseos, alcanzar metas y vivir momentos especiales que se conviertan en recuerdos bonitos para todos." },
+      { icon: "🤍", title: "3. Para tu caminar con Dios.", text: "Que Papá siga guiando tus pasos, fortaleciendo tu fe y mostrándote su propósito. Que nunca pierdas la emoción de buscarlo, conocerlo y disfrutar de su presencia." },
+      { icon: "💙", title: "4. Para nosotros.", text: "Que tengamos la oportunidad de descubrir nuevos lugares, probar cosas diferentes, compartir ocurrencias y vivir experiencias que nos permitan seguir conociéndonos y disfrutando cada etapa." },
+      { icon: "⭐", title: "5. Para lo que viene.", text: "Que Dios nos sorprenda con aquello que todavía no imaginamos. Que lleguen buenas noticias, nuevas oportunidades y que, en cada temporada, sepamos reconocer su dirección y agradecer sus bendiciones." }
+    ];
+
+    const DAY25_LIGHTS = [
+      "1. Por el regalo de la vida. Gracias, Papá, porque cada nuevo día es una oportunidad para comenzar de nuevo, aprender y disfrutar de lo que has creado.",
+      "2. Por las personas que amas. Gracias por tu familia, por quienes te acompañan, te cuidan y hacen que la vida tenga momentos especiales.",
+      "3. Por los pequeños detalles. Por una conversación inesperada, una sonrisa, un abrazo, una tarde tranquila o una noticia que alegra el corazón.",
+      "4. Por los procesos. Porque incluso en las temporadas que no comprendemos podemos aprender a confiar, crecer y reconocer que Dios sigue obrando.",
+      "5. Por Jesús. Porque en Él tenemos esperanza, salvación y una razón que permanece para agradecer, aun cuando las circunstancias cambien."
+    ];
+
+    const DAY26_ROOMS = [
+      { id: 1, icon: "😊", title: "Sala 1. Sonrisas que se quedan", text: "Esos momentos en los que una sonrisa aparece sin planearlo y consigue hacer más bonito el día." },
+      { id: 2, icon: "🎈", title: "Sala 2. Momentos inesperados", text: "Porque algunas de las experiencias más bonitas llegan sin avisar, cuando menos las esperamos." },
+      { id: 3, icon: "🤭", title: "Sala 3. Ocurrencias inolvidables", text: "Las conversaciones espontáneas, las bromas, las pequeñas locuras y esas situaciones que terminan provocando una carcajada." },
+      { id: 4, icon: "🌱", title: "Sala 4. Lo que nos enseña el camino", text: "Cada etapa tiene algo que enseñarnos. Algunas nos hacen crecer, otras nos ayudan a comprender y muchas nos recuerdan cuánto necesitamos de Dios." },
+      { id: 5, icon: "⭐", title: "Sala 5. Recuerdos por construir", text: "Esta sala está vacía intencionalmente, porque representa todas esas experiencias que todavía no hemos vivido. Quizá algún día podamos llenarla de nuevas historias." }
+    ];
+
+    const DAY27_ENVELOPES = [
+      { icon: "🌧️", cue: "Cuando tengas un día difícil", text: "Florecita, sé que no todos los días son fáciles. Habrá momentos en los que las cosas no salgan como esperabas y quizá sientas que necesitas una pausa. No te exijas tener siempre una sonrisa ni resolverlo todo de inmediato. Date permiso de descansar, respirar y comenzar de nuevo. Recuerda que un día complicado no define tu historia y que mañana puede traer nuevas oportunidades." },
+      { icon: "🪞", cue: "Cuando dudes de ti misma", text: "Quiero recordarte que no necesitas compararte con nadie ni intentar ser alguien diferente para demostrar tu valor. Tienes tu propio proceso, tus capacidades y una manera única de aportar cosas bonitas al mundo. No minimices lo que has logrado ni dejes que un tropiezo te haga olvidar cuánto has avanzado. Sigue creciendo, incluso cuando todavía no puedas ver todo lo que estás construyendo." },
+      { icon: "🤍", cue: "Cuando necesites recordar cuánto te ama Dios", text: "Antes de cualquier reconocimiento, antes de cualquier logro y antes de lo que otras personas puedan pensar de ti, existe una verdad que permanece: eres profundamente amada por Dios. No tienes que ganarte su amor ni aparentar ser perfecta delante de Él. Acércate tal como estás, porque puedes encontrar en su presencia refugio, perdón, dirección y esperanza.\n\n«Con amor eterno te he amado; por tanto, te prolongué mi misericordia». — Jeremías 31:3." },
+      { icon: "🌅", cue: "Cuando tengas miedo de lo que viene", text: "No necesitas conocer todas las respuestas para dar el siguiente paso. Hay caminos que se comprenden mientras los recorremos y temporadas en las que confiar es más importante que tener todo bajo control. Pon tus planes delante de Papá, pídele sabiduría y avanza con paciencia. No permitas que el temor a lo desconocido te impida descubrir lo que Dios puede enseñarte en el camino." },
+      { icon: "🌸", cue: "Cuando simplemente necesites sonreír", text: "¡Hola, florecita! Si llegaste hasta aquí, quiero regalarte un recordatorio sencillo: también tienes permiso de disfrutar, reírte por cualquier ocurrencia, cantar tu canción favorita, comer algo rico y celebrar las pequeñas cosas. No todo tiene que ser una gran ocasión para disfrutar la vida. Espero que esta nota te haya sacado una sonrisa. Y si no, aquí va una más: ¡te mando un abrazo de esos que duran un poquito más! ❤️" }
+    ];
+
+    const DAY28_ISLANDS = [
+      { id: "i0", title: "1. Isla del amor de Jesús 🤍", challenge: "Haz una acción que refleje el amor de Jesús: ayudar a alguien, acompañar a una persona que lo necesite, compartir algo o tener un gesto de bondad.", evidence: "Una fotografía que represente ese acto, sin necesidad de fotografiar a la persona que recibió la ayuda.", motto: "«Que tus acciones también hablen del amor de Jesús»." },
+      { id: "i1", title: "2. Isla de los exploradores 🌿", challenge: "Sal a descubrir un lugar bonito que normalmente no visitarías. Puede ser un parque, jardín, calle, paisaje o rincón de tu localidad.", evidence: "Una fotografía del lugar descubierto.", motto: "«El mundo está lleno de pequeños detalles que esperan ser descubiertos»." },
+      { id: "i2", title: "3. Isla de los abrazos 🫂", challenge: "Regálale un abrazo sincero a alguien de tu familia. No tiene que ser una ocasión especial; simplemente hazle saber que le quieres.", evidence: "Una fotografía del abrazo, con el consentimiento de quienes aparezcan.", motto: "«A veces un abrazo expresa lo que muchas palabras no consiguen decir»." },
+      { id: "i3", title: "4. Isla de los pequeños milagros 🌸", challenge: "Encuentra algo de la creación de Dios que te parezca extraordinario: una flor, una mariposa, un árbol, el cielo o algún detalle de la naturaleza.", evidence: "Toma una fotografía de tu descubrimiento y ponle un título.", motto: "«La creación también nos invita a detenernos y maravillarnos de Dios»." },
+      { id: "i4", title: "5. Isla de la aventura personal ⭐", challenge: "Haz algo que disfrutes y que normalmente no te regalas tiempo para hacer: preparar algo rico, dibujar, bailar, visitar un sitio especial o probar una actividad nueva.", evidence: "Una fotografía de tu experiencia y una frase contando cómo te sentiste.", motto: "«También es bonito aprender a disfrutar los pequeños regalos de cada día»." }
+    ];
+
+    const DAY30_QUESTIONS = [
+      "¿Por qué la luna nos sigue cuando viajamos?",
+      "¿A dónde se van los sueños cuando despertamos?",
+      "¿Por qué lloramos cuando estamos felices?",
+      "¿Los animales también tienen sentimientos?",
+      "¿Por qué el cielo no se cae?",
+      "Si pudieras enseñarle algo al mundo entero, ¿qué enseñarías?"
+    ];
+
+    const DAY30_EMOTIONS = [
+      { id: "sofia", label: "Sofía está triste: llegó a la escuela y extraña a su familia.", options: ["Escucharla y darle un abrazo suave", "Decirle que no llore", "Ignorarla"], note: "Validar su tristeza y ofrecer cercanía le da seguridad." },
+      { id: "mateo", label: "Mateo está frustrado: intentó hacer un dibujo, pero no le salió como quería.", options: ["Celebrar su esfuerzo y animarlo", "Rehacerlo por él", "Decirle que es malo dibujando"], note: "Acompañar el proceso enseña resiliencia." },
+      { id: "valentina", label: "Valentina tiene miedo: debe participar frente a sus compañeros y le da vergüenza.", options: ["Darle un paso pequeño a su ritmo", "Obligarla al frente", "Cambiarla de grupo"], note: "La confianza crece sin humillación ni presión." },
+      { id: "diego", label: "Diego está enojado: otro niño tomó un juguete que estaba utilizando.", options: ["Mediación calmada y turnos", "Castigarlo sin hablar", "Quitarle todo"], note: "Poner límites con calma enseña resolución pacífica." }
+    ];
+
+    const DAY30_BOOKS = [
+      "1. El niño que pensaba que no podía — Un niño cree que nunca aprenderá a leer. ¿Qué palabras le regalarías para animarlo?",
+      "2. La niña que compartía sus colores — Una pequeña descubre que compartir puede hacer más bonito el día de alguien.",
+      "3. El árbol de los sueños — Un niño planta una semilla y aprende que las cosas importantes necesitan paciencia y cuidados.",
+      "4. El día que nadie quiso jugar — Una niña descubre lo importante que es incluir a los demás y hacerlos sentir bienvenidos."
+    ];
+
+    const DAY30_WORDS = ["Confianza", "Valentía", "Bondad", "Respeto", "Esperanza"];
+
+    const DAY30_DESK_LETTER = `Para Angy, una maestra en construcción:
+
+Quizá todavía estés aprendiendo muchas cosas, descubriendo nuevas herramientas y preparándote para los retos que vendrán.
+
+Pero quiero recordarte que tu camino no se mide solamente por los títulos que consigas o los conocimientos que acumules.
+
+También habrá valor en cada niño al que escuches, en cada pequeño avance que celebres y en cada ocasión en que ayudes a alguien a creer un poquito más en sí mismo.
+
+Deseo que nunca pierdas la sensibilidad para comprender, la paciencia para acompañar y la ilusión de seguir aprendiendo.
+
+Que Dios guíe tu preparación, fortalezca tus capacidades y te permita utilizar lo que aprendas para bendecir muchas vidas.
+
+Y cuando algún día tengas un salón lleno de pequeños alumnos, espero que recuerdes que tú también fuiste una estudiante con sueños, preguntas y mucho por descubrir.
+
+Sigue creciendo, florecita. El mundo necesita maestros que enseñen con conocimiento, pero también con corazón.
+
+Con mucho amor mi Maeta Favorita
+Tu Ángel ❤️`;
+
+    const DAY31_FAREWELL = `Mi querida bebé : ❤️
+
+Y así llegamos a la última casita…
+
+Parece increíble que hayan pasado estos días y que aquella pequeña sorpresa que preparé para ti hoy llegue a su último capítulo.
+
+Quería regalarte algo diferente, algo que no terminara simplemente al abrir un paquete. Por eso preparé cada detalle con cariño, pensando en que encontraras motivos para sonreír, imaginar, recordar, aprender y, sobre todo, sentirte querida.
+
+Si algo quisiera que conservaras de estos días, no sería solamente cada sorpresa, sino el recordatorio de que eres una persona valiosa, que tu vida tiene propósito y que Dios todavía tiene muchísimas cosas bonitas por mostrarte.
+
+Gracias por permitirme coincidir contigo, por los momentos compartidos, por las sonrisas y por todas esas pequeñas experiencias que poco a poco se convierten en recuerdos.
+
+No sé qué páginas traerá el nuevo año, ni conozco todo lo que Papá tiene preparado. Pero deseo que venga lleno de crecimiento, nuevas oportunidades, aprendizajes, momentos con tu familia, sueños cumplidos y muchas razones para agradecer.
+
+Oro para que Jesús siga siendo el centro de tu vida, que nunca te falte su dirección y que, incluso en los días difíciles, encuentres motivos para confiar en Él.
+
+Y respecto a nosotros, deseo que sigamos disfrutando el proceso, conociéndonos, cuidándonos y dejando que Dios guíe cada paso.
+
+Gracias por ser parte de esta pequeña historia.
+
+La última casita se cierra, pero todavía quedan muchas páginas por escribir.
+
+Con muchísimo cariño,
+
+Tu Ángel ❤️`;
+
+    const state = loadState();
+    let day31Interval = null;
+    let angyCanvasAnim = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const p = raw ? JSON.parse(raw) : {};
+        return {
+          opened: p.opened || {},
+          day19Opened: p.day19Opened || [],
+          day20Open: Boolean(p.day20Open),
+          day21Open: Boolean(p.day21Open),
+          day22Done: Boolean(p.day22Done),
+          day23Opened: p.day23Opened || [],
+          day25Lit: p.day25Lit || [],
+          day26Visited: p.day26Visited || [],
+          day27OpenIndex: typeof p.day27OpenIndex === "number" ? p.day27OpenIndex : null,
+          islandsDone: p.islandsDone || {},
+          islandNotes: p.islandNotes || {},
+          prankTriggered: Boolean(p.prankTriggered),
+          day30Answers: p.day30Answers || {},
+          day30Emotions: p.day30Emotions || {},
+          day30Books: p.day30Books || {},
+          day30Words: p.day30Words || [],
+          day30Custom: p.day30Custom || "",
+          day30DeskOpen: Boolean(p.day30DeskOpen),
+          day31LitCount: Number(p.day31LitCount || 0)
+        };
+      } catch {
+        return { opened: {}, day19Opened: [], day23Opened: [], day25Lit: [], day26Visited: [], islandsDone: {}, islandNotes: {}, day30Answers: {}, day30Emotions: {}, day30Books: {}, day30Words: [], day31LitCount: 0 };
+      }
+    }
+
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+
+    var previewAllDays = false;
+    function isDayUnlocked(dayNum) {
+      if (previewAllDays) return true;
+      const now = new Date();
+      if (now.getMonth() !== 11) return dayNum === 18;
+      const d = now.getDate();
+      if (d < 18) return dayNum === 18;
+      return dayNum <= Math.min(31, d);
+    }
+
+    function initAmbientSnow() {
+      const layer = document.getElementById("decorLayer");
+      if (!layer) return;
+      layer.innerHTML = Array.from({ length: 28 }, (_, i) => {
+        const size = 2 + (i % 4);
+        const left = (i * 3.7) % 100;
+        const dur = 10 + (i % 9) * 1.8;
+        const delay = -(i * 1.3);
+        return `<span class="ambient-flake" style="width:${size}px;height:${size}px;left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;"></span>`;
+      }).join("");
+    }
+
+    window.enterVillage = function enterVillage() {
+      try {
+        var cover = document.getElementById("coverScreen");
+        var village = document.getElementById("villageScreen");
+        if (cover) cover.style.display = "none";
+        if (village) village.style.display = "block";
+        renderVillage();
+        window.scrollTo(0, 0);
+      } catch (err) {
+        alert("Ocurrió un detalle al abrir: " + (err && err.message ? err.message : err));
+      }
+    };
+
+    function toggleMusic() {
+      const on = celestaEngine.toggle();
+      const btn = document.getElementById("musicToggleBtn");
+      if (btn) btn.textContent = on ? "♪ Música: ON" : "♪ Música: OFF";
+    }
+    function setMusicVolume(v) { celestaEngine.setVolume(v); }
+
+    function renderVillage() {
+      const grid = document.getElementById("villageGrid");
+      const summary = document.getElementById("progressSummary");
+      const visitedCount = Object.keys(state.opened || {}).filter((k) => state.opened[k]).length;
+      if (summary) summary.textContent = `18 al 31 de diciembre · ${visitedCount}/14 casitas abiertas`;
+      grid.innerHTML = DEFAULT_DAYS.map((cfg) => {
+        const unlocked = isDayUnlocked(cfg.day);
+        const lit = Boolean(state.opened[cfg.day]) || state.day31LitCount >= 14;
+        return `<button type="button" class="house-card ${unlocked ? "" : "is-locked"} ${lit ? "is-lit" : ""}" onclick="openDayModal(${cfg.day})">
+          ${buildHouseSvg(cfg, unlocked || lit)}
+          <div class="house-meta"><span>${cfg.day} de diciembre</span><span>${unlocked ? (lit ? "Iluminada" : "Disponible") : "Bloqueada"}</span></div>
+          <div class="house-name">${cfg.name}</div>
+          <div class="house-sub">${cfg.subtitle}</div>
+        </button>`;
+      }).join("");
+    }
+
+    /* DAY 18-24 */
+    let day18Preset = "normal";
+    function selectDay18Preset(mode) {
+      day18Preset = mode;
+      const audio = document.getElementById("day18Audio");
+      if (audio) {
+        if (mode === "calma") audio.playbackRate = 0.92;
+        else if (mode === "alegre") audio.playbackRate = 1.08;
+        else audio.playbackRate = 1.0;
+      }
+      document.querySelectorAll(".preset-btn").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.preset === mode);
+      });
+    }
+
+    function renderDay18to24(dayNum, cfg) {
+      if (dayNum === 18) {
+        return `
+          <h2>Día 18 · ${cfg.name}</h2>
+          <p><strong>El comienzo de algo bonito</strong></p>
+          <div class="radio-card">
+            <div style="font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Sintonía y selector previo</div>
+            <div class="radio-presets">
+              <button type="button" class="preset-btn ${day18Preset === "normal" ? "is-active" : ""}" data-preset="normal" onclick="selectDay18Preset('normal')">🎙️ Original (1.0x)</button>
+              <button type="button" class="preset-btn ${day18Preset === "calma" ? "is-active" : ""}" data-preset="calma" onclick="selectDay18Preset('calma')">🌙 En calma (0.92x)</button>
+              <button type="button" class="preset-btn ${day18Preset === "alegre" ? "is-active" : ""}" data-preset="alegre" onclick="selectDay18Preset('alegre')">✨ Brillante (1.08x)</button>
+            </div>
+            <div id="day18Eq" class="eq-bars" aria-hidden="true">
+              ${Array.from({ length: 14 }, () => `<span class="eq-bar"></span>`).join("")}
+            </div>
+            <audio id="day18Audio" controls preload="metadata" src="${MEDIA_CONFIG.day18AudioUrl}" style="width:100%;"
+              onplay="document.getElementById('day18Eq')?.classList.add('is-playing')"
+              onpause="document.getElementById('day18Eq')?.classList.remove('is-playing')"
+              onended="document.getElementById('day18Eq')?.classList.remove('is-playing')"></audio>
+          </div>
+          <a class="audio-fallback" href="${MEDIA_CONFIG.day18AudioUrl}" target="_blank" rel="noopener noreferrer">Abrir audio (.m4a) en pestaña nueva</a>
+        `;
+      }
+      if (dayNum === 19) {
+        const openedSet = state.day19Opened || [];
+        const allDone = DAY19_ITEMS.every((it) => openedSet.includes(it.id));
+        return `
+          <h2>Día 19 · ${cfg.name}</h2>
+          <p>Toca los cinco elementos (${openedSet.length}/5) para descubrir cada cualidad.</p>
+          <div class="interactive-grid">
+            ${DAY19_ITEMS.map((it) => {
+              const isOpen = openedSet.includes(it.id);
+              return `<button type="button" class="tile-btn ${isOpen ? "is-open" : ""}" onclick="revealDay19('${it.id}')">
+                <div style="font-size:1.4rem;">${it.icon} ${it.id}</div>
+                <strong>${it.title}</strong>
+                ${isOpen ? `<p style="margin:8px 0 0;font-size:0.92rem;">${it.text}</p>` : `<div style="font-size:0.82rem;opacity:0.75;margin-top:6px;">Tocar para revelar</div>`}
+              </button>`;
+            }).join("")}
+          </div>
+          ${allDone ? `<blockquote class="parchment-letter">«Y podría seguir encontrando muchas cosas bonitas en ti, pero quería regalarte estas cinco para recordarte lo especial que eres para mí. Con cariño, tu Ángel. ❤️»</blockquote>` : ""}
+        `;
+      }
+      if (dayNum === 20) {
+        const open = Boolean(state.day20Open);
+        return `
+          <h2>Día 20 · ${cfg.name}</h2>
+          ${!open
+            ? `<div id="envelope20" class="envelope-wrap" onclick="animateOpenEnvelope20()">
+                 <div class="envelope">
+                   <div class="envelope-flap"></div>
+                   <div class="envelope-seal">❤</div>
+                   <div class="envelope-front"></div>
+                   <div class="envelope-label">“Mi florecita de almendro”<div style="font-size:0.78rem;font-family:Montserrat,sans-serif;font-weight:500;margin-top:2px;">Toca para abrir el sobre</div></div>
+                 </div>
+               </div>`
+            : `<div class="parchment-letter"><div style="font-size:1.25rem;margin-bottom:8px;">🌸 · 🌿 · 🌸</div>${DAY20_LETTER}</div>`
+          }
+        `;
+      }
+      if (dayNum === 21) {
+        const open = Boolean(state.day21Open);
+        return `
+          <h2>Día 21 · ${cfg.name}</h2>
+          <p>🕯️ Luz cálida · 📖 Biblia abierta (Filipenses 4:6-7)</p>
+          <button type="button" class="btn-ghost" style="color:#241d18;border-color:#9e1717;margin-bottom:12px;" onclick="togglePrayer21()">${open ? "Doblar oración" : "Desplegar oración"}</button>
+          ${open ? `<div class="parchment-letter">${DAY21_PRAYER}</div>` : `<p>Toca “Desplegar oración” para leer el rincón completo.</p>`}
+        `;
+      }
+      if (dayNum === 22) {
+        const done = Boolean(state.day22Done);
+        return `
+          <h2>Día 22 · ${cfg.name}</h2>
+          <div class="parchment-letter" style="margin-bottom:14px;">${DAY22_LETTER}</div>
+          <button type="button" class="btn-primary" onclick="markMelody22()">Escuchar mi melodía</button>
+          <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;margin-top:14px;">
+            <iframe src="https://www.youtube-nocookie.com/embed/${MEDIA_CONFIG.day22VideoId}" title="Calissto" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
+          </div>
+          <a class="audio-fallback" href="${MEDIA_CONFIG.day22WatchUrl}" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a>
+          ${done ? `<blockquote class="parchment-letter" style="margin-top:14px;">«Que cada cosa bonita que encontremos en el camino nos recuerde siempre a Aquel de quien proviene todo lo bueno. ❤️»</blockquote>` : ""}
+        `;
+      }
+      if (dayNum === 23) {
+        const openedSet = state.day23Opened || [];
+        const allDone = DAY23_WISHES.every((_, i) => openedSet.includes(i));
+        const pts = [[60,110],[145,45],[240,95],[335,40],[425,105]];
+        const lines = pts.slice(0, -1).map((p, idx) => {
+          const lit = openedSet.includes(idx) && openedSet.includes(idx + 1);
+          return `<line x1="${p[0]}" y1="${p[1]}" x2="${pts[idx+1][0]}" y2="${pts[idx+1][1]}" stroke="${lit ? "#fde047" : "rgba(255,255,255,0.2)"}" stroke-width="${lit ? 2.5 : 1.5}" stroke-dasharray="${lit ? "0" : "4 4"}" />`;
+        }).join("");
+        const stars = pts.map((p, idx) => {
+          const on = openedSet.includes(idx);
+          return `<g style="cursor:pointer;" onclick="revealDay23(${idx})">
+            <circle cx="${p[0]}" cy="${p[1]}" r="${on ? 15 : 11}" fill="${on ? "rgba(253,224,71,0.22)" : "rgba(255,255,255,0.08)"}" />
+            <circle cx="${p[0]}" cy="${p[1]}" r="${on ? 7 : 5}" fill="${on ? "#fde047" : "#cbd5e1"}" />
+            <text x="${p[0]}" y="${p[1]+26}" text-anchor="middle" fill="#fbf4e4" font-size="11">${idx+1}</text>
+          </g>`;
+        }).join("");
+        return `
+          <h2>Día 23 · ${cfg.name}</h2>
+          <div class="constellation-box">
+            <svg viewBox="0 0 490 150" width="100%" height="145" aria-label="Mapa estelar conectado">${lines}${stars}</svg>
+          </div>
+          <div class="interactive-grid">
+            ${DAY23_WISHES.map((w, i) => {
+              const isOpen = openedSet.includes(i);
+              return `<button type="button" class="tile-btn ${isOpen ? "is-open" : ""}" onclick="revealDay23(${i})">
+                <div style="font-size:1.3rem;">${w.icon}</div>
+                <strong>${w.title}</strong>
+                ${isOpen ? `<p style="margin:8px 0 0;font-size:0.9rem;">${w.text}</p>` : `<div style="font-size:0.82rem;opacity:0.75;margin-top:6px;">Tocar estrella</div>`}
+              </button>`;
+            }).join("")}
+          </div>
+          ${allDone ? `<blockquote class="parchment-letter">«Cinco estrellas, cinco deseos y muchas páginas que todavía no se han escrito. Unas serán para ti, otras para tu familia, algunas podremos compartirlas y todas quiero ponerlas en las manos de Papá. Porque los mejores regalos también son aquellos que vienen de Dios. ❤️»</blockquote>` : ""}
+        `;
+      }
+      return `
+        <h2>Día 24 · ${cfg.name}</h2>
+        <div class="parchment-letter">🕯️✨ Pesebre iluminado ✨🕯️
+
+Hay regalos que nos hacen sonreír por un momento, otros que conservamos con cariño y algunos que se convierten en recuerdos especiales. Pero existe un regalo cuyo valor no se puede comparar con nada: Jesús.
+
+La Navidad nos recuerda que Dios, por amor, envió a su Hijo al mundo. Jesús vino a traer esperanza, salvación y una luz que ninguna oscuridad puede apagar.
+
+En medio de las reuniones, las luces, los alimentos y los regalos, no quisiera que olvidaras lo más importante: no celebramos solamente una fecha, celebramos que nuestro Salvador vino al mundo.
+
+Lucas 2:11 nos recuerda el anuncio del nacimiento de Jesús: un Salvador, Cristo el Señor.
+
+Mi deseo para ti es que nunca pierdas la capacidad de maravillarte con ese amor; que Jesús siga siendo el centro de tu vida, que su Palabra ilumine tus decisiones y que su presencia sea tu mayor motivo de alegría.
+
+Una pequeña pregunta para tu corazón:
+Si Jesús es el regalo más grande que has recibido, ¿qué lugar quieres darle en cada día de tu vida?
+
+Con amor,
+Tu Ángel ❤</div>
+      `;
+    }
+
+    /* DAY 25-29 */
+    function renderDay25to29(dayNum, cfg) {
+      if (dayNum === 25) {
+        const lit = state.day25Lit || [];
+        const allLit = lit.length === 5;
+        return `
+          <h2>Día 25 · ${cfg.name}</h2>
+          <div class="interactive-grid">
+            ${DAY25_LIGHTS.map((txt, i) => {
+              const on = lit.includes(i);
+              return `<button type="button" class="tile-btn ${on ? "is-open" : ""}" onclick="toggleLight25(${i})">
+                <strong>${on ? "🕯️ Encendida" : "○ Encender luz"}</strong>
+                ${on ? `<p style="margin:8px 0 0;font-size:0.9rem;">${txt}</p>` : ""}
+              </button>`;
+            }).join("")}
+          </div>
+          ${allLit ? `<div class="parchment-letter">«Que nunca nos acostumbremos tanto a las bendiciones que dejemos de reconocerlas. Que nuestros ojos aprendan a descubrir la bondad de Dios incluso en las cosas más sencillas».
+
+Den gracias al Señor, porque él es bueno; su gran amor perdura para siempre. — Salmo 107:1.
+Con cariño, Tu Ángel. ❤️
+
+«Hoy quizá no tengas todo lo que deseas, pero siempre puedes encontrar algo por lo que agradecer. Nunca olvides mirar hacia Aquel de quien proviene todo lo bueno».</div>` : ""}
+        `;
+      }
+      if (dayNum === 26) {
+        const visited = state.day26Visited || [];
+        const firstFourDone = [1, 2, 3, 4].every((id) => visited.includes(id));
+        const allVisited = visited.length >= 5;
+        return `
+          <h2>Día 26 · ${cfg.name}</h2>
+          <p style="font-size:0.88rem;opacity:0.82;">Recorre las salas 1 a 4 para desbloquear la Sala 5.</p>
+          <div class="interactive-grid">
+            ${DAY26_ROOMS.map((r) => {
+              const isRoom5Locked = r.id === 5 && !firstFourDone;
+              const isOpen = visited.includes(r.id);
+              return `<button type="button" class="tile-btn ${isOpen ? "is-open" : ""} ${isRoom5Locked ? "is-locked-room" : ""}" onclick="${isRoom5Locked ? "" : `openRoom26(${r.id})`}" ${isRoom5Locked ? "disabled" : ""}>
+                <div style="font-size:1.3rem;">${isRoom5Locked ? "🔒" : r.icon}</div>
+                <strong>${r.title}</strong>
+                ${isRoom5Locked ? `<div style="font-size:0.8rem;margin-top:6px;">Bloqueada: visita las salas 1–4 primero</div>` : isOpen ? `<p style="margin:8px 0 0;font-size:0.9rem;">${r.text}</p>` : `<div style="font-size:0.8rem;opacity:0.75;margin-top:6px;">Tocar para entrar</div>`}
+              </button>`;
+            }).join("")}
+          </div>
+          ${allVisited ? `<div class="parchment-letter"><strong>Próximamente: nuevas historias por vivir</strong>
+
+«No todos los momentos especiales necesitan ser extraordinarios. A veces basta una conversación, una sonrisa o coincidir con alguien para que un día común se convierta en un recuerdo bonito.
+Que nunca nos falten motivos para sonreír y agradecerle a Papá por cada experiencia que nos permite vivir».
+
+Con cariño,
+Tu Ángel. ❤️</div>` : ""}
+        `;
+      }
+      if (dayNum === 27) {
+        const openIdx = state.day27OpenIndex;
+        return `
+          <h2>Día 27 · ${cfg.name}</h2>
+          <div class="interactive-grid">
+            ${DAY27_ENVELOPES.map((env, i) => {
+              const isOpen = openIdx === i;
+              return `<button type="button" class="tile-btn ${isOpen ? "is-open" : ""}" onclick="toggleEnvelope27(${i})">
+                <div>✉️ ${env.icon}</div>
+                <strong>${env.cue}</strong>
+                <div style="font-size:0.82rem;opacity:0.75;margin-top:4px;">${isOpen ? "Tocar para cerrar" : "Tocar para abrir"}</div>
+              </button>`;
+            }).join("")}
+          </div>
+          ${typeof openIdx === "number" && DAY27_ENVELOPES[openIdx] ? `<div class="parchment-letter" style="margin-bottom:14px;">${DAY27_ENVELOPES[openIdx].text}</div>` : ""}
+          <div class="parchment-letter">«No sé en qué momento volverás a abrir estas cartas, pero espero que, cada vez que lo hagas, encuentres una palabra que te acompañe. Algunas veces necesitarás recordar tu valor, otras descansar en Dios y otras simplemente sonreír. Y si algún día necesitas un poquito de ánimo, recuerda que aquí también tienes un amigo que te desea cosas bonitas y ora por tu bienestar.
+Con cariño, Tu Ángel. ❤️»</div>
+        `;
+      }
+      if (dayNum === 28) {
+        const doneMap = state.islandsDone || {};
+        const completedCount = DAY28_ISLANDS.filter((isl) => Boolean(doneMap[isl.id])).length;
+        const chestOpen = completedCount === 5;
+        return `
+          <h2>Día 28 · ${cfg.name}</h2>
+          <p>Islas completadas: <strong>${completedCount}/5</strong></p>
+          ${DAY28_ISLANDS.map((isl) => {
+            const note = (state.islandNotes && state.islandNotes[isl.id]) || "";
+            return `<div class="tile-btn" style="margin-bottom:10px;">
+              <label style="display:flex;gap:8px;align-items:center;font-weight:700;">
+                <input type="checkbox" ${doneMap[isl.id] ? "checked" : ""} onchange="toggleIsland28('${isl.id}', this.checked)" />
+                ${isl.title}
+              </label>
+              <p style="margin:6px 0;">${isl.challenge}</p>
+              <p style="margin:4px 0;font-size:0.88rem;opacity:0.85;">Evidencia: ${isl.evidence} — ${isl.motto}</p>
+              <input type="text" placeholder="Nota o enlace de evidencia..." value="${note.replace(/"/g, "&quot;")}" onchange="saveIslandNote28('${isl.id}', this.value)" style="width:100%;padding:8px;border-radius:8px;border:1px solid #cbd5e1;" />
+            </div>`;
+          }).join("")}
+          ${chestOpen ? `<div class="parchment-letter">🏆 ¡Cofre abierto!
+
+«¡Lo lograste, florecita! ❤️
+Has descubierto cinco pequeños tesoros, pero quiero contarte algo: el verdadero regalo no estaba escondido en el mapa. Estaba en cada gesto de amor, en cada detalle de la creación, en cada abrazo y en la alegría de descubrir algo nuevo.
+Gracias por permitirme formar parte de esta pequeña aventura. Y como recompensa, quiero invitarte a que algún día hagamos nuestra propia aventura, sin mapas ni misiones, simplemente disfrutando el momento.
+Con amor, Tu Ángel. ❤️»
+
+🎟️ Vale por una aventura juntos — Un pase para crear nuevos recuerdos
+«Este vale te invita a compartir conmigo una aventura. Tú y yo elegiremos qué hacer, dónde ir o qué experiencia vivir. Sin prisas, sin planes obligatorios, solamente la ilusión de disfrutar algo bonito juntos».
+Válido cuando ambos podamos hacerlo. ❤</div>` : ""}
+        `;
+      }
+      return `
+        <h2>Día 29 · ${cfg.name}</h2>
+        <div style="text-align:center;padding:14px 0;">
+          <button type="button" class="btn-red-prank" onclick="triggerDay29Prank()">¡NO TOCAR!</button>
+          <div style="font-size:0.85rem;margin-top:8px;">En serio, bebé … ¿qué parte de NO TOCAR no quedó clara? 😂</div>
+          <div id="day29Stage" style="margin-top:18px;">
+            ${state.prankTriggered ? `<div>¿Lo hiciste? ¡NO PUEDE SER!</div>
+              <canvas id="angyConstellationCanvas" width="680" height="220"></canvas>
+              <div class="parchment-letter">«¡JAJAJA! Sabía que la curiosidad iba a ganar. Pero no te preocupes, no rompiste el universo… solamente activaste una pequeña dosis de amor de tu Ángel». ❤️\n\n«De todos los nombres que podrían iluminar este pequeño universo, hoy las estrellas eligieron uno: ANG Y… porque este universo también necesitaba tener algo de ti». ❤</div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    /* DAY 30 with individual modals & printable diploma */
+    function openQuestionModal30(i) {
+      const q = DAY30_QUESTIONS[i];
+      const val = (state.day30Answers && state.day30Answers[i]) || "";
+      openSubModal(`
+        <h3>Pregunta ${i + 1} de 6</h3>
+        <p><strong>${q}</strong></p>
+        <textarea id="subQuestionInput" rows="4" style="width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e1;font-family:inherit;">${val}</textarea>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn-ghost" style="color:#241d18;" onclick="closeSubModal()">Cancelar</button>
+          <button type="button" class="btn-primary" onclick="saveQuestion30(${i})">Guardar respuesta</button>
+        </div>
+      `);
+    }
+    function saveQuestion30(i) {
+      const el = document.getElementById("subQuestionInput");
+      if (el) state.day30Answers[i] = el.value;
+      saveState();
+      closeSubModal();
+      rerenderCurrentDay(30);
+    }
+
+    function openBookModal30(i) {
+      const b = DAY30_BOOKS[i];
+      const val = (state.day30Books && state.day30Books[i]) || "";
+      openSubModal(`
+        <h3>Libro ${i + 1} de 4</h3>
+        <p><strong>${b}</strong></p>
+        <textarea id="subBookInput" rows="4" placeholder="Escribe cómo termina..." style="width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e1;font-family:inherit;">${val}</textarea>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn-ghost" style="color:#241d18;" onclick="closeSubModal()">Cancelar</button>
+          <button type="button" class="btn-primary" onclick="saveBook30(${i})">Guardar final</button>
+        </div>
+      `);
+    }
+    function saveBook30(i) {
+      const el = document.getElementById("subBookInput");
+      if (el) state.day30Books[i] = el.value;
+      saveState();
+      closeSubModal();
+      rerenderCurrentDay(30);
+    }
+
+    function renderDay30(cfg) {
+      const starsCount = Object.values(state.day30Answers || {}).filter((v) => v && v.trim()).length;
+      const customWords = (state.day30Custom || "").split(",").map((s) => s.trim()).filter(Boolean);
+      const allWords = [...(state.day30Words || []), ...customWords];
+      return `
+        <h2>Día 30 · ${cfg.name}</h2>
+        <h3>1. Salón de las mil preguntas (⭐ ${starsCount}/6)</h3>
+        <div class="interactive-grid">
+          ${DAY30_QUESTIONS.map((q, i) => {
+            const ans = (state.day30Answers && state.day30Answers[i]) || "";
+            return `<button type="button" class="tile-btn ${ans.trim() ? "is-open" : ""}" onclick="openQuestionModal30(${i})">
+              <strong>${ans.trim() ? "⭐ Respondida" : "☆ Pregunta " + (i + 1)}</strong>
+              <div style="font-size:0.86rem;margin-top:6px;">${q}</div>
+            </button>`;
+          }).join("")}
+        </div>
+        ${starsCount === 6 ? `<p class="parchment-letter">«¡Qué bonito es descubrir que detrás de cada pregunta hay una oportunidad para aprender! Nunca pierdas esa curiosidad que también hace especial a una buena maestra». ✨</p>` : ""}
+
+        <h3>2. El recreo de las emociones 🎨</h3>
+        ${DAY30_EMOTIONS.map((em) => {
+          const picked = state.day30Emotions && state.day30Emotions[em.id];
+          return `<div class="tile-btn" style="margin-bottom:8px;"><strong>${em.label}</strong><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">${em.options.map((op) => `<button type="button" class="btn-ghost" style="color:#241d18;border-color:#9e1717;" onclick="state.day30Emotions['${em.id}']='${op.replace(/'/g, "\\'")}';saveState();rerenderCurrentDay(30);">${op}</button>`).join("")}</div>${picked ? `<div style="margin-top:6px;font-size:0.9rem;">Elegiste: <strong>${picked}</strong> — ${em.note}</div>` : ""}</div>`;
+        }).join("")}
+        <p><em>«A veces un niño no necesita que alguien resuelva inmediatamente lo que le pasa. Necesita encontrar a alguien que lo escuche, lo comprenda y le haga sentir que no está solo».</em></p>
+
+        <h3>3. La biblioteca de las grandes ideas 📚</h3>
+        <div class="interactive-grid">
+          ${DAY30_BOOKS.map((b, i) => {
+            const ans = (state.day30Books && state.day30Books[i]) || "";
+            return `<button type="button" class="tile-btn ${ans.trim() ? "is-open" : ""}" onclick="openBookModal30(${i})">
+              <strong>${ans.trim() ? "📖 Escrito" : "📕 Libro " + (i + 1)}</strong>
+              <div style="font-size:0.86rem;margin-top:6px;">${b}</div>
+            </button>`;
+          }).join("")}
+        </div>
+        <p><em>«Las historias que contamos a los niños pueden acompañarlos mucho más allá del salón de clases. Quizá algún día una palabra tuya se convierta en ese recuerdo bonito que alguien necesite volver a encontrar».</em></p>
+
+        <h3>4. La pizarra de los sueños 🌱</h3>
+        <p>«Si pudieras dejar una enseñanza en el corazón de cada niño que conozcas, ¿cuál sería?»</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          ${DAY30_WORDS.map((w) => {
+            const active = (state.day30Words || []).includes(w);
+            return `<button type="button" class="tile-btn ${active ? "is-open" : ""}" onclick="toggleWord30('${w}')">${w}</button>`;
+          }).join("")}
+        </div>
+        <input type="text" placeholder="Agrega tu enseñanza o palabras separadas por coma..." value="${(state.day30Custom || "").replace(/"/g, "&quot;")}" onchange="state.day30Custom=this.value;saveState();rerenderCurrentDay(30);" style="width:100%;padding:8px;border-radius:8px;border:1px solid #cbd5e1;" />
+        ${allWords.length ? `<div class="parchment-letter" style="margin-top:8px;color:#7c2d12;font-weight:700;">${allWords.join(" · ")}</div>` : ""}
+        <p><em>«Ojalá nunca pierdas esa ilusión de enseñar. Porque además de ayudar a los niños a descubrir el mundo, también puedes ayudarles a descubrir todo lo bonito y valioso que existe dentro de ellos».</em></p>
+
+        <h3>5. El último pupitre 🪑</h3>
+        <button type="button" class="btn-primary" onclick="state.day30DeskOpen=true;saveState();rerenderCurrentDay(30);">Abrir cuaderno sobre el pupitre</button>
+        ${state.day30DeskOpen ? `
+          <div class="parchment-letter" style="margin-top:12px;">${DAY30_DESK_LETTER}</div>
+          <div id="printableDiploma" class="diploma-box">
+            <div style="font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;color:#9e7322;">Diploma simbólico</div>
+            <div class="diploma-title">Maestra de pequeños grandes corazones</div>
+            <p style="margin:6px 0 0;">Otorgado con mucho cariño a <strong>Angy</strong></p>
+            <p style="margin:4px 0 12px;font-size:0.86rem;opacity:0.8;">Por su corazón, paciencia y luz · Tu Ángel</p>
+            <button type="button" class="btn-primary" onclick="window.print()">🖨️ Imprimir diploma</button>
+          </div>
+        ` : ""}
+      `;
+    }
+
+    /* DAY 31 staggered lighting */
+    function renderDay31(cfg) {
+      const lit = state.day31LitCount || 0;
+      const done = lit >= 14;
+      const dots = DEFAULT_DAYS.map((d, idx) => `<div class="finale-dot ${idx < lit ? "is-on" : ""}"><span>${d.day}</span></div>`).join("");
+      return `
+        <h2>Día 31 · ${cfg.name}</h2>
+        <p>Casitas encendidas: <strong>${lit}/14</strong> · ⛪ La Iglesia del Pueblo iluminada · ✨ sonrisas, gratitud, oración, recuerdos, imaginación, cariño y esperanza</p>
+        <div class="finale-lights">${dots}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" class="btn-primary" onclick="stepLight31()">Encender siguiente casita</button>
+          ${!done ? `<button type="button" class="btn-ghost" style="color:#241d18;border-color:#9e1717;" onclick="startStaggeredLights31()">✨ Encendido automático escalonado</button>` : ""}
+        </div>
+        ${done ? `<div class="parchment-letter" style="margin-top:14px;">${DAY31_FAREWELL}</div><div style="text-align:center;margin-top:16px;font-weight:900;letter-spacing:0.12em;color:#9e1717;">14 DÍAS. UN REGALO LLAMADO TÚ.<br/>«Gracias por abrir cada casita. ❤️»</div>` : ""}
+      `;
+    }
+
+    function startStaggeredLights31() {
+      if (day31Interval) clearInterval(day31Interval);
+      day31Interval = setInterval(() => {
+        if ((state.day31LitCount || 0) >= 14) {
+          clearInterval(day31Interval);
+          day31Interval = null;
+          return;
+        }
+        stepLight31();
+      }, 280);
+    }
+
+    /* DAY 29 Canvas constellation animation */
+    function startAngyConstellation() {
+      const canvas = document.getElementById("angyConstellationCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      if (angyCanvasAnim) cancelAnimationFrame(angyCanvasAnim);
+
+      const letters = {
+        A: [[0,1],[0.5,0],[1,1],[0.22,0.58],[0.78,0.58]],
+        N: [[0,1],[0,0],[1,1],[1,0]],
+        G: [[1,0.18],[0.6,0],[0.2,0.18],[0,0.5],[0.2,0.82],[0.65,1],[1,0.8],[1,0.52],[0.58,0.52]],
+        Y: [[0,0],[0.5,0.48],[1,0],[0.5,0.48],[0.5,1]]
+      };
+      const edges = {
+        A: [[0,1],[1,2],[3,4]],
+        N: [[0,1],[1,2],[2,3]],
+        G: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]],
+        Y: [[0,1],[2,1],[1,4]]
+      };
+      const order = ["A","N","G","Y"];
+      const bgStars = Array.from({ length: 55 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 0.7 + Math.random() * 1.4,
+        p: Math.random() * Math.PI * 2
+      }));
+
+      let t = 0;
+      function draw() {
+        t += 0.035;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        bgStars.forEach((s) => {
+          const a = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2 + s.p));
+          ctx.fillStyle = `rgba(255,244,214,${a})`;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        });
+
+        const w = 92, h = 110, gap = 46;
+        const startX = (canvas.width - (order.length * w + (order.length - 1) * gap)) / 2;
+        const startY = (canvas.height - h) / 2;
+
+        order.forEach((ch, li) => {
+          const ox = startX + li * (w + gap);
+          const pts = letters[ch].map(([px, py]) => [ox + px * w, startY + py * h]);
+          ctx.strokeStyle = `rgba(245,201,107,${0.55 + 0.35 * Math.sin(t + li)})`;
+          ctx.lineWidth = 2;
+          edges[ch].forEach(([a, b]) => {
+            ctx.beginPath();
+            ctx.moveTo(pts[a][0], pts[a][1]);
+            ctx.lineTo(pts[b][0], pts[b][1]);
+            ctx.stroke();
+          });
+          pts.forEach(([x, y], pi) => {
+            const pulse = 3.2 + 1.4 * Math.sin(t * 2.4 + li + pi);
+            ctx.fillStyle = "#fde047";
+            ctx.shadowColor = "#f5c96b";
+            ctx.shadowBlur = 12;
+            ctx.beginPath(); ctx.arc(x, y, pulse, 0, Math.PI * 2); ctx.fill();
+            ctx.shadowBlur = 0;
+          });
+        });
+
+        angyCanvasAnim = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function rerenderCurrentDay(dayNum) {
+      const cfg = DEFAULT_DAYS.find((d) => d.day === dayNum) || DEFAULT_DAYS[0];
+      let body = "";
+      if (dayNum <= 24) body = renderDay18to24(dayNum, cfg);
+      else if (dayNum <= 29) body = renderDay25to29(dayNum, cfg);
+      else if (dayNum === 30) body = renderDay30(cfg);
+      else body = renderDay31(cfg);
+      openModal(`${body}<div style="margin-top:20px;text-align:right;"><button type="button" class="btn-primary" onclick="closeModal()">Cerrar</button></div>`);
+      if (dayNum === 29 && state.prankTriggered) setTimeout(startAngyConstellation, 30);
+    }
+
+    function animateOpenEnvelope20() {
+      const el = document.getElementById("envelope20");
+      if (el) {
+        el.classList.add("is-opening");
+        setTimeout(() => { state.day20Open = true; saveState(); rerenderCurrentDay(20); }, 680);
+      } else {
+        state.day20Open = true; saveState(); rerenderCurrentDay(20);
+      }
+    }
+
+    function revealDay19(id) { if (!state.day19Opened.includes(id)) state.day19Opened.push(id); saveState(); rerenderCurrentDay(19); }
+    function togglePrayer21() { state.day21Open = !state.day21Open; saveState(); rerenderCurrentDay(21); }
+    function markMelody22() { state.day22Done = true; saveState(); rerenderCurrentDay(22); }
+    function revealDay23(i) { if (!state.day23Opened.includes(i)) state.day23Opened.push(i); saveState(); rerenderCurrentDay(23); }
+    function toggleLight25(i) {
+      const arr = state.day25Lit;
+      const idx = arr.indexOf(i);
+      if (idx === -1) arr.push(i); else arr.splice(idx, 1);
+      saveState(); rerenderCurrentDay(25);
+    }
+    function openRoom26(id) { if (!state.day26Visited.includes(id)) state.day26Visited.push(id); saveState(); rerenderCurrentDay(26); }
+    function toggleEnvelope27(i) { state.day27OpenIndex = state.day27OpenIndex === i ? null : i; saveState(); rerenderCurrentDay(27); }
+    function toggleIsland28(id, checked) { state.islandsDone[id] = checked; saveState(); rerenderCurrentDay(28); }
+    function saveIslandNote28(id, val) { state.islandNotes[id] = val; saveState(); }
+    function toggleWord30(w) {
+      const arr = state.day30Words;
+      const idx = arr.indexOf(w);
+      if (idx === -1) arr.push(w); else arr.splice(idx, 1);
+      saveState(); rerenderCurrentDay(30);
+    }
+    function stepLight31() {
+      state.day31LitCount = Math.min(14, (state.day31LitCount || 0) + 1);
+      if (state.day31LitCount === 14) DEFAULT_DAYS.forEach((d) => { state.opened[d.day] = true; });
+      saveState(); renderVillage(); rerenderCurrentDay(31);
+    }
+
+    function triggerDay29Prank() {
+      state.prankTriggered = true;
+      saveState();
+      document.body.classList.add("shake-universe");
+      const fx = document.getElementById("fxLayer");
+      if (fx) {
+        fx.innerHTML = Array.from({ length: 24 }, (_, i) => `<span style="position:absolute;left:${(i * 4.2) % 100}%;top:${(i * 11) % 85}%;font-size:1.5rem;">${i % 2 === 0 ? "❤️" : "✨"}</span>`).join("");
+      }
+      setTimeout(() => {
+        document.body.classList.remove("shake-universe");
+        if (fx) fx.innerHTML = "";
+        rerenderCurrentDay(29);
+      }, 1100);
+    }
+
+    function openDayModal(dayNum) {
+      if (!isDayUnlocked(dayNum)) {
+        openModal(`<h3>Día ${dayNum} bloqueado</h3><p>Esta casita se abrirá el ${dayNum} de diciembre.</p><div style="margin-top:14px;text-align:right;"><button type="button" class="btn-primary" onclick="closeModal()">Cerrar</button></div>`);
+        return;
+      }
+      state.opened[dayNum] = true;
+      saveState();
+      renderVillage();
+      rerenderCurrentDay(dayNum);
+    }
+
+    function openModal(html) {
+      document.getElementById("modalPanel").innerHTML = html;
+      document.getElementById("modalBackdrop").style.display = "flex";
+    }
+    function closeModal() {
+      document.getElementById("modalBackdrop").style.display = "none";
+      if (day31Interval) { clearInterval(day31Interval); day31Interval = null; }
+      if (angyCanvasAnim) { cancelAnimationFrame(angyCanvasAnim); angyCanvasAnim = null; }
+    }
+
+    function openSubModal(html) {
+      document.getElementById("subModalPanel").innerHTML = html;
+      document.getElementById("subModalBackdrop").style.display = "flex";
+    }
+    function closeSubModal() {
+      document.getElementById("subModalBackdrop").style.display = "none";
+    }
+
+    initAmbientSnow();
+    // Button uses inline onclick="enterVillage()" for maximum compatibility on iOS Safari
+    document.getElementById("modalBackdrop")?.addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+    document.getElementById("subModalBackdrop")?.addEventListener("click", (e) => {
+      if (e.target.id === "subModalBackdrop") closeSubModal();
+    });
+  </script>
+</body>
+</html>
